@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T5 7-in-1 EV Powertrain - Shentou Mobility</title>
+<style>
+    /* 哑光黑主题变量 (Matte Black Theme) */
+    :root {
+        --bg-matte-dark: #050505; /* 极暗底色，配合渲染图 */
+        --bg-matte-light: #121212;
+        --panel-matte: rgba(30, 30, 30, 0.6);
+        --border-matte: rgba(255, 255, 255, 0.05);
+        --text-white: rgba(245, 245, 245, 1);
+        --text-muted: rgba(150, 150, 150, 1);
+        --accent-blue: #3b82f6;
+        --accent-cyan: #06b6d4; /* 增加代表电能的青蓝色 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    
+    body {
+        background: var(--bg-matte-dark);
+        background: linear-gradient(180deg, #000000 0%, var(--bg-matte-light) 100%);
+        color: var(--text-white);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+    
+    /* 玻璃拟态卡片公共样式 */
+    .glass-panel {
+        background: var(--panel-matte);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border-matte);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 首屏 Hero Section (分栏布局) */
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 80vh;
+        padding: 40px 5%;
+        background-color: #000000; /* 纯黑背景让 23.jpg 完美融入 */
+    }
+    .hero-content {
+        flex: 1;
+        max-width: 600px;
+        position: relative;
+        z-index: 2;
+    }
+    .hero-content h2 { font-size: 1.4rem; color: var(--accent-cyan); margin-bottom: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero-content h1 { font-size: 3.2rem; margin-bottom: 20px; color: var(--text-white); line-height: 1.2; }
+    .hero-content p { font-size: 1.2rem; color: #cbd5e1; border-left: 4px solid var(--accent-cyan); padding-left: 15px; margin-bottom: 30px;}
+    
+    .hero-image {
+        flex: 1.2;
+        text-align: right;
+        position: relative;
+    }
+    .hero-image img {
+        width: 100%;
+        max-width: 800px;
+        object-fit: contain;
+        /* 增加微弱的上下浮动动画增强科技感 */
+        animation: float 6s ease-in-out infinite; 
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+    }
+
+    /* Core Performance (数据矩阵) */
+    .section-title { text-align: center; font-size: 2.2rem; margin: 60px 0 40px; color: var(--text-white); }
+    
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 80px;
+    }
+    .kpi-card {
+        padding: 30px 20px;
+        text-align: center;
+        transition: transform 0.3s ease;
+        border-top: 3px solid transparent;
+    }
+    .kpi-card:hover { transform: translateY(-5px); border-top-color: var(--accent-cyan); }
+    .kpi-number { font-size: 2.5rem; font-weight: bold; color: var(--text-white); margin-bottom: 10px; }
+    .kpi-number span { font-size: 1.1rem; color: var(--accent-cyan); font-weight: normal; }
+    .kpi-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* Product Highlights (三列平铺展示区) */
+    .highlights-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-bottom: 80px;
+    }
+    .highlight-card {
+        background: linear-gradient(180deg, rgba(30,30,30,0.8) 0%, rgba(15,15,15,0.9) 100%);
+        padding: 35px 25px;
+        border-radius: 12px;
+        border: 1px solid var(--border-matte);
+        position: relative;
+        overflow: hidden;
+    }
+    .highlight-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 3px;
+        background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+    }
+    .highlight-icon { font-size: 2rem; color: var(--accent-cyan); margin-bottom: 20px; }
+    .highlight-card h3 { font-size: 1.4rem; color: var(--text-white); margin-bottom: 15px; line-height: 1.3; }
+    .highlight-card p { color: var(--text-muted); font-size: 1rem; }
+
+    /* 响应式调整 */
+    @media (max-width: 1024px) {
+        .hero { flex-direction: column; text-align: center; justify-content: center; padding-top: 80px; }
+        .hero-content p { border-left: none; border-top: 4px solid var(--accent-cyan); padding-left: 0; padding-top: 15px; display: inline-block; }
+        .hero-image { margin-top: 40px; text-align: center; }
+        .kpi-grid, .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+        .hero-content h1 { font-size: 2.5rem; }
+        .kpi-grid, .highlights-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Section 1: Hero Banner (图文左右分栏) -->
+    <header class="hero">
+        <div class="hero-content">
+            <h2>For Electric Light Duty Trucks[cite: 8]</h2>
+            <h1>Shentou 7-in-1 EV Powertrain System[cite: 8]</h1>
+            <p>Powering Next-Gen Urban Logistics: Integrated, Intelligent, and Ultra-Efficient Powertrain Solutions.[cite: 8]</p>
+        </div>
+        <div class="hero-image">
+            <!-- 纯黑底色的产品图 23.jpg 完美融入背景 -->
+            <img src="23.jpg" alt="7-in-1 EV Powertrain Skateboard Architecture">
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Section 2: Core Performance (数据矩阵) -->
+        <h2 class="section-title">Core Performance[cite: 8]</h2>
+        <div class="kpi-grid">
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">100.07<span> kWh</span></div>
+                <div class="kpi-desc">Premium LFP liquid-cooled CTP battery packs[cite: 8]</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">260+<span> km</span></div>
+                <div class="kpi-desc">Commercial range (CHTC standard)[cite: 8]</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">120<span> kW</span></div>
+                <div class="kpi-desc">PMSM motor generating 360 N.m peak torque[cite: 8]</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">1+3+1</div>
+                <div class="kpi-desc">Native EV skateboard architecture[cite: 8]</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">≥96<span>%</span></div>
+                <div class="kpi-desc">Powertrain system efficiency[cite: 8]</div>
+            </div>
+            <div class="glass-panel kpi-card">
+                <div class="kpi-number">40<span> Min</span></div>
+                <div class="kpi-desc">DC fast charge (20% to 80%)[cite: 8]</div>
+            </div>
+        </div>
+
+        <!-- Section 3: Product Highlights (三列平铺卡片) -->
+        <h2 class="section-title">Product Highlights[cite: 8]</h2>
+        <div class="highlights-grid">
+            <!-- Highlight 1 -->
+            <div class="highlight-card">
+                <div class="highlight-icon">⚡</div>
+                <h3>High-Integration Powertrain & Rugged Protection[cite: 8]</h3>
+                <p>It combines the electric motor, inverter, and reducer into a compact IP67/IP68-rated housing to reduce weight, maximize chassis space, and ensure reliability in extreme terrains.[cite: 8]</p>
+            </div>
+            
+            <!-- Highlight 2 -->
+            <div class="highlight-card">
+                <div class="highlight-icon">❄️</div>
+                <h3>Advanced Combined Thermal Management[cite: 8]</h3>
+                <p>It utilizes intelligent liquid cooling and waste heat recovery technologies to maintain optimal battery temperatures and extend overall pack life by 10%.[cite: 8]</p>
+            </div>
+            
+            <!-- Highlight 3 -->
+            <div class="highlight-card">
+                <div class="highlight-icon">🧠</div>
+                <h3>Smart Domain Control System (VCU)[cite: 8]</h3>
+                <p>It features a centralized vehicle control unit that intelligently monitors real-time energy consumption and optimizes power distribution for global fleets.[cite: 8]</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
